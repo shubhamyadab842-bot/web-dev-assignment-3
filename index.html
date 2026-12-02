@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shubham - B.Tech CSE student and aspiring Full Stack Developer">
+  <title>Shubham | Portfolio</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <a href="#home" class="logo">Shubham<span>.</span></a>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="hero-greeting">Hello, I'm</p>
+        <h1>Shubham</h1>
+        <h2 class="animated-role">Full Stack Developer</h2>
+        <p class="hero-desc">
+          First-year B.Tech CSE student who loves turning ideas into clean,
+          responsive web pages.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <!-- Replace the src below with your own photo, e.g. src="images/profile.jpg" -->
+        <img
+          src="WhatsApp Image 2026-11-25 at 20.19.47.jpeg"
+          alt="Profile photo of Shubham">
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-content">
+        <p>
+          I am a first-year B.Tech Computer Science student at K.R. Mangalam
+          University (batch 2026–30). I am a fresher who is learning to code
+          and enjoys building websites with HTML, CSS and JavaScript.
+        </p>
+        <p>
+          I like learning by building small projects, taking part in
+          hackathons, and improving a little every day.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS (CSS GRID) ============ -->
+    <section class="section skills" id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>HTML5</h3>
+          <p>Semantic structure, forms, links and clean page layouts.</p>
+        </div>
+        <div class="card">
+          <h3>CSS3</h3>
+          <p>Flexbox, Grid, media queries, transitions and animations.</p>
+        </div>
+        <div class="card">
+          <h3>JavaScript</h3>
+          <p>DOM manipulation, events and basic interactivity.</p>
+        </div>
+        <div class="card">
+          <h3>Git &amp; GitHub</h3>
+          <p>Version control and publishing projects online.</p>
+        </div>
+        <div class="card">
+          <h3>Responsive Design</h3>
+          <p>Mobile-first layouts that work on every screen size.</p>
+        </div>
+        <div class="card">
+          <h3>Problem Solving</h3>
+          <p>Breaking big problems into small, solvable steps.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS (CSS GRID) ============ -->
+    <section class="section projects" id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="grid">
+        <article class="card project-card">
+          <h3>Phishing Awareness Platform</h3>
+          <p>A web page that simulates phishing attempts to teach users how to spot them.</p>
+          <a href="https://github.com/shubhamyadab842-bot" class="card-link" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </article>
+        <article class="card project-card">
+          <h3>Personal Portfolio</h3>
+          <p>This responsive one-page website built with Flexbox, Grid and animations.</p>
+          <a href="https://github.com/shubhamyadab842-bot" class="card-link" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </article>
+        <article class="card project-card">
+          <h3>Sample Project</h3>
+          <p>Add a short description of another project, lab or hackathon work here.</p>
+          <a href="https://github.com/shubhamyadab842-bot" class="card-link" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <h2 class="section-title">Contact Me</h2>
+      <form class="contact-form" action="#" method="post">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <p>&copy; 2026 Shubham. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://github.com/shubhamyadab842-bot" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/shubham-abb8b4413/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:2601010250@krmu.edu.in">Email</a>
+    </div>
+  </footer>
+
+</body>
+</html>

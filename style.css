@@ -1,0 +1,421 @@
+/* =========================================================
+   Responsive Personal Portfolio - style.css
+   Mobile-first: base styles are for mobile,
+   media queries add tablet (768px) and desktop (1024px).
+   ========================================================= */
+
+/* ---------- 1. Variables (black, purple, lightning blue theme) ---------- */
+:root {
+  --bg: #050507;          /* black       - main background */
+  --bg-card: #170b2e;     /* deep purple - cards & footer */
+  --purple: #8b2be2;      /* purple      - borders & gradients */
+  --accent: #00d9ff;      /* lightning blue - highlights */
+  --text: #f1f1f8;        /* near white  - body text */
+  --text-muted: #b9b3d6;  /* soft lavender - secondary text */
+}
+
+/* ---------- 2. Reset & base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%; /* 1rem = 16px */
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- 3. Header (Flexbox) ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;       /* stacked on mobile */
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 5%;
+  background: rgba(5, 5, 7, 0.95);
+  border-bottom: 1px solid var(--purple);
+  box-shadow: 0 2px 0.8rem rgba(139, 43, 226, 0.35);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.nav a {
+  position: relative;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+/* underline grows on hover */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.2rem;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* ---------- 4. Hero (Flexbox) ---------- */
+.hero {
+  display: flex;
+  flex-direction: column-reverse;  /* mobile: image on top, text below */
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 90vh;
+  padding: 3rem 5%;
+  text-align: center;
+  animation: fadeIn 1s ease-out;
+}
+
+.hero-greeting {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+/* Color-changing text animation */
+.animated-role {
+  font-size: 1.5rem;
+  margin: 0.5rem 0 1rem;
+  animation: colorChange 4s infinite alternate;
+}
+
+.hero-desc {
+  max-width: 32rem;
+  margin: 0 auto 1.5rem;
+  color: var(--text-muted);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-image img {
+  width: 12rem;
+  height: 12rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 0.25rem solid var(--accent);
+  box-shadow: 0 0 1.5rem rgba(139, 43, 226, 0.7);
+  transition: transform 0.4s ease;
+}
+
+.hero-image img:hover {
+  transform: scale(1.08) rotate(3deg);
+}
+
+/* ---------- 5. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border-radius: 2rem;
+  border: 2px solid var(--accent);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn:hover {
+  transform: translateY(-0.2rem) scale(1.05);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ---------- 6. Common section styles ---------- */
+.section {
+  padding: 4rem 5%;
+  max-width: 75rem;
+  margin: 0 auto;
+  animation: slideUp 0.8s ease-out;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 0.2rem;
+  margin: 0.5rem auto 0;
+  background: linear-gradient(90deg, var(--purple), var(--accent));
+  border-radius: 1rem;
+}
+
+/* ---------- 7. About ---------- */
+.about-content {
+  max-width: 45rem;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.about-content p + p {
+  margin-top: 1rem;
+}
+
+/* ---------- 8. Skills & Projects (CSS Grid) ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* mobile: 1 column */
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--purple);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-0.5rem);
+  border-color: var(--accent);
+  box-shadow: 0 0.8rem 1.5rem rgba(0, 217, 255, 0.25);
+}
+
+.card h3 {
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent);
+  font-weight: 500;
+  transition: transform 0.3s ease;
+}
+
+.card-link:hover {
+  transform: translateX(0.4rem);
+}
+
+/* ---------- 9. Contact form ---------- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 35rem;
+  margin: 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.8rem;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--purple);
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0.6rem rgba(0, 217, 255, 0.5);
+}
+
+.contact-form .btn {
+  margin-top: 0.8rem;
+  align-self: flex-start;
+}
+
+/* ---------- 10. Footer (Flexbox) ---------- */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.5rem 5%;
+  background: var(--bg-card);
+  border-top: 1px solid var(--purple);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.footer-links a {
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* ---------- 11. Keyframe animations ---------- */
+@keyframes colorChange {
+  0%   { color: #00d9ff; }
+  33%  { color: #b44cff; }
+  66%  { color: #00d9ff; }
+  100% { color: #d08bff; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   MEDIA QUERIES (mobile-first, so we use min-width)
+   ========================================================= */
+
+/* ---------- Tablet: 768px and up ---------- */
+@media (min-width: 768px) {
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem 6%;
+  }
+
+  .nav a {
+    font-size: 1rem;
+  }
+
+  .nav {
+    gap: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 3.2rem;
+  }
+
+  .hero-image img {
+    width: 16rem;
+    height: 16rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);   /* tablet: 2 columns */
+  }
+
+  .footer {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Desktop: 1024px and up ---------- */
+@media (min-width: 1024px) {
+  .hero {
+    flex-direction: row;          /* text left, image right */
+    justify-content: space-between;
+    text-align: left;
+    padding: 3rem 10%;
+  }
+
+  .hero h1 {
+    font-size: 4rem;
+  }
+
+  .animated-role {
+    font-size: 2rem;
+  }
+
+  .hero-desc {
+    margin-left: 0;
+  }
+
+  .hero-buttons {
+    justify-content: flex-start;
+  }
+
+  .hero-image img {
+    width: 22rem;
+    height: 22rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);   /* desktop: 3 columns */
+  }
+}
